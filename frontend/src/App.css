@@ -1,0 +1,168 @@
+:root {
+  --ss-primary: #6366f1;
+  --ss-success: #10b981;
+  --ss-warning: #f59e0b;
+  --ss-danger: #ef4444;
+  --ss-dark: #1a1f36;
+}
+
+.ss-page {
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+.ss-content {
+  padding: 20px;
+}
+
+/* ---------- top navbar ---------- */
+.ss-nav {
+  background: linear-gradient(135deg, #1a1f36, #2d3561);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.ss-logo {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ss-nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.ss-nav-links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.ss-nav-links a.active {
+  color: white;
+  font-weight: 600;
+}
+
+.ss-nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ss-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ss-primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ss-welcome {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.ss-logout {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #f87171;
+  cursor: pointer;
+}
+
+/* ---------- mobile bottom bar (hidden on desktop) ---------- */
+.ss-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .ss-nav-links,
+  .ss-welcome {
+    display: none;
+  }
+
+  .ss-page {
+    padding-bottom: 76px; /* room for the bottom bar */
+  }
+
+  .ss-content {
+    padding: 14px;
+  }
+
+  .ss-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: #1a1f36;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .ss-bottom-nav a,
+  .ss-bottom-nav button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 0;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    font-size: 18px;
+  }
+
+  .ss-bottom-nav small {
+    font-size: 11px;
+  }
+
+  .ss-bottom-nav a.active {
+    color: white;
+    font-weight: 600;
+  }
+}
+
+/* ---------- misc ---------- */
+.ss-card {
+  background: white;
+  border-radius: 12px;
+  border: 0.5px solid #e5e7eb;
+}
+
+.ss-chart-box {
+  position: relative;
+  height: 260px;
+}
+
+.ss-table-scroll {
+  overflow-x: auto;
+}
+
+.ss-btn-gradient {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 600;
+}
+
+.ss-btn-gradient:hover,
+.ss-btn-gradient:focus {
+  color: white;
+  opacity: 0.92;
+}
+
+.ss-btn-gradient:disabled {
+  color: white;
+  opacity: 0.65;
+}
