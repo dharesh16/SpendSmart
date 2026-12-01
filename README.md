@@ -511,51 +511,8 @@ All 5 pages built and tested:
 
 ---
 
-## Phase 3 Complete - Full Stack
 
-All 9 use cases are implemented: Register, Login, Add Expense, View Expenses, Delete Expense, View Dashboard, View Charts, Filter Expenses, Logout.
-
-## How to Run
-
-**Requirements:** Java 17, Maven (or the included `mvnw`), Node 18+, MySQL 8
-
-1. **Database** - create an empty database: `CREATE DATABASE spendsmart;`
-   (tables and the 4 categories are created automatically on first start)
-2. **Backend**
-   ```
-   cd backend
-   ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
-   ```
-   Runs on http://localhost:8080. Defaults: MySQL user `root`, password `root`.
-   Override with environment variables `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`.
-3. **Frontend**
-   ```
-   cd frontend
-   npm install
-   npm start
-   ```
-   Opens http://localhost:3000. To point at a different backend set `REACT_APP_API_URL` (default `http://localhost:8080/api`).
-4. **Tests**
-   ```
-   cd backend && ./mvnw test
-   cd frontend && npm test
-   ```
-
-## API Reference
-
-All endpoints except `/api/auth/**` need the header `Authorization: Bearer <token>`.
-
-| Method | URL | Description |
-|---|---|---|
-| POST | /api/auth/register | `{name, email, password}` -> `{token, userId, name, email}` |
-| POST | /api/auth/login | `{email, password}` -> `{token, userId, name, email}` |
-| GET | /api/categories | The 4 categories |
-| GET | /api/expenses?month=yyyy-MM&categoryId=1 | My expenses, newest first (filters optional) |
-| POST | /api/expenses | `{amount, categoryId, date, description}` |
-| DELETE | /api/expenses/{id} | Delete one of my expenses |
-| GET | /api/incomes | My income entries |
-| POST | /api/incomes | `{amount, date, description}` |
-| DELETE | /api/incomes/{id} | Delete one of my income entries |
+ 
 | GET | /api/dashboard/summary?month=yyyy-MM | Totals, category totals, monthly totals |
 
 ## Updated Table List
